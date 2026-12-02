@@ -6,5 +6,5 @@
   "ownedAgents": [],
   "ownedInstructions": [],
   "dependencies": [],
-  "runtimeBoundary": "purpose-review-runner 0.7.0以上 / protocol v5は独立して導入する外部CLIであり、pluginには含まれない。"
+  "runtimeBoundary": "Codex Cloud は組み込みサブエージェントを利用する。CLI 経路の purpose-review-runner 0.7.0以上 / protocol v5は独立して導入する外部CLIであり、pluginには含まれない。"
 }

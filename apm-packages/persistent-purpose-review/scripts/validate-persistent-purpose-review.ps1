@@ -8,6 +8,7 @@ $paths = @(
     (Join-Path $packageRoot 'apm.yml'),
     (Join-Path $packageRoot 'README.md'),
     $skillPath,
+    (Join-Path (Split-Path $skillPath) 'references/codex-cloud.md'),
     (Join-Path $packageRoot 'scripts/test-apm-package-install.ps1'),
     (Join-Path $packageRoot 'tests/agent-plugin/contract.json'),
     (Join-Path $packageRoot 'tests/agent-plugin/qualification.json'),
@@ -38,7 +39,7 @@ if ($skill -notmatch 'ユーザーが明示的に起動した場合だけ使用'
     throw 'Skill body does not preserve the explicit-only invocation contract.'
 }
 
-if ($manifest -notmatch '(?m)^name:\s*persistent-purpose-review\s*$' -or $manifest -notmatch '(?m)^version:\s*0\.8\.0\s*$') {
+if ($manifest -notmatch '(?m)^name:\s*persistent-purpose-review\s*$' -or $manifest -notmatch '(?m)^version:\s*0\.9\.0\s*$') {
     throw 'APM package identity/version is invalid.'
 }
 if ($manifest -notmatch '(?ms)^targets:\s*$.*^\s+- copilot\s*$.*^\s+- codex\s*$.*^\s+- agent-skills\s*$') {
