@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "persistent-purpose-review",
-  "canonicalFingerprint": "981d00733a15c0db74958ed00ebd19601add4d1c1af09c05355dfb2f67fa0cd9",
-  "distributionFingerprint": "e4b376d52cb7663b028d11330ec2da5cc8f9cb123ba3b466f5bfa920aa5fedbf",
+  "canonicalFingerprint": "df8403b063151dd8dc310e0ff85c3b8b32e9c58b29a8845703137195d837b555",
+  "distributionFingerprint": "e83cfd69a23502004918e820fc3022de640d934f81bd6ec11392f73134f74072",
   "candidateCommit": "UNCOMMITTED",
   "runtime": {
     "surface": "github-copilot-cli",
@@ -14,7 +14,7 @@
       "distribution": "apm",
       "status": "NOT_RUN",
       "evidenceMode": "NONE",
-      "reason": "Runner 0.7.0 / protocol v5とSkill 0.8.0の実モデル評価は未実施。目的・設計整合reviewの検出力、過剰指摘、利用者負荷を未確認のため、旧実装reviewやsession継続結果から推定しない。",
+      "reason": "Runner 0.7.0 / protocol v5とSkill 0.9.0の実モデル評価は未実施。目的・設計整合reviewの検出力、過剰指摘、利用者負荷を未確認のため、旧実装reviewやsession継続結果から推定しない。",
       "evidenceRefs": []
     },
     {

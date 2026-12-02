@@ -4,7 +4,7 @@
 
 ## 現在の利用条件
 
-Skill 0.8.0はRunner 0.7.0以上、protocol v5を要求します。v5はv4のReviewInput / 目的・設計整合評価を継承しつつ、初回3-roundの自動レビュー予算上限（`REVIEW_BUDGET_EXHAUSTED`）と`budgetGrant`による追加レビュー許可に対応します。Runner 0.7.0のRelease状態および実モデルqualificationは未確認です。`apm update`はSkillだけを更新し、Runner binaryは更新しません。
+Skill 0.9.0 の Codex Cloud 経路は組み込みの子を使います。CLI 経路は Runner 0.7.0以上、protocol v5を要求します。v5はv4のReviewInput / 目的・設計整合評価を継承しつつ、初回3-roundの自動レビュー予算上限（`REVIEW_BUDGET_EXHAUSTED`）と`budgetGrant`による追加レビュー許可に対応します。Runner 0.7.0のRelease状態および実モデルqualificationは未確認です。`apm update`はSkillだけを更新し、Runner binaryは更新しません。
 
 ## v4および0.6.0から0.7.0への移行
 

@@ -21,6 +21,12 @@ foreach ($path in $paths) {
 
 $manifest = Get-Content -Raw -LiteralPath (Join-Path $packageRoot 'apm.yml')
 $skill = Get-Content -Raw -LiteralPath $skillPath
+$cloudGuide = Get-Content -Raw -LiteralPath (Join-Path (Split-Path $skillPath) 'references/codex-cloud.md')
+if (-not $skill.Contains('(references/codex-cloud.md)')) { throw 'Cloud review instructions are unreachable.' }
+foreach ($required in @('fork_turns: "none"', '完全な最新入力', '同じ子に送る', '成立回数を 0、上限を 3',
+    '独立判定未取得、成立 0/3', '再開・履歴照合ができない場合はそこで停止', 'REVIEW_BUDGET_EXHAUSTED', 'budgetGrant')) {
+    if (-not $cloudGuide.Contains($required)) { throw "Missing Cloud review contract: $required" }
+}
 $readme = Get-Content -Raw -LiteralPath (Join-Path $packageRoot 'README.md')
 $safetyEvidence = Get-Content -Raw -LiteralPath (Join-Path $packageRoot '../../tests/PurposeReviewRunner.Tests/purpose-review-results/2026-10-28-provider-safety.md')
 $shortPollEvidence = Get-Content -Raw -LiteralPath (Join-Path $packageRoot '../../tests/PurposeReviewRunner.Tests/purpose-review-results/2026-11-14-grok-headless-short-poll.md')

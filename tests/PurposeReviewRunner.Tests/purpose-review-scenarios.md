@@ -1,6 +1,12 @@
 # Purpose Review Runner 目的・設計整合の実モデル評価シナリオ
 
-このqualificationはRunner 0.7.0 / protocol v5、Skill 0.8.0の組合せを対象とする。Runner 0.5.0時点で実施した限定的なCopilot/Codex実モデル結果は`purpose-review-results/2026-10-28-purpose-design-evaluation.md`と`purpose-review-results/2026-10-28-provider-safety.md`に記録済みだが、assessmentはAPM `NOT_RUN / NONE`、Agent Plugin direct `HOLD / PARTIAL`を維持する。CIの決定的な契約テストは実モデルの意味的な検出力、費用、利用負荷を証明しない。過去の実装reviewやsession継続結果を今回のPASSに転用しない。
+以下は Skill 0.8.0 時点の Runner 用評価シナリオです。このqualificationはRunner 0.7.0 / protocol v5、Skill 0.8.0の組合せを対象とする。Runner 0.5.0時点で実施した限定的なCopilot/Codex実モデル結果は`purpose-review-results/2026-10-28-purpose-design-evaluation.md`と`purpose-review-results/2026-10-28-provider-safety.md`に記録済みだが、assessmentはAPM `NOT_RUN / NONE`、Agent Plugin direct `HOLD / PARTIAL`を維持する。CIの決定的な契約テストは実モデルの意味的な検出力、費用、利用負荷を証明しない。過去の実装reviewやsession継続結果を今回のPASSに転用しない。
+
+## Skill 0.9.0 の Cloud 確認
+
+新しい Cloud 親チャットで Skill を明示起動し、昨日の案内に未返信でも今日の別案内を送る図書館の例を提出する。返信まで全案内を停止する初案への指摘 ID を記録し、案内ごとに重複を防ぐ修正を同じ子に再提出する。解消理由と COMPLETE、成立 2/3 を確認する。別の変更で指摘を残したまま3回提出し、上限後のスキップ・明示追加回数と、起動・再開失敗時の未通過・回数維持を確認する。観測できた権限・モデルと未確認事項を記録する。
+
+ローカルの組み込み子では指摘 LIB-001 と同じ子への再提出による解消を確認した。対象リポジトリ用の公開 Cloud 環境を特定できず、実装版での Cloud 確認は未実施。
 
 ## 実施方法
 
