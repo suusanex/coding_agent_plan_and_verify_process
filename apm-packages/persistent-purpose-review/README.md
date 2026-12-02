@@ -8,9 +8,23 @@
 
 元の利用場面と承認済み制約を保てるなら、設計担当者は過去の指摘に応じて加えた保証を取り下げられます。レビュー担当者は、その保証だけに由来する異常系の対処を求めず、現在の案で通常利用を妨げる条件や不足する機能を評価します。
 
-Skillはuser-invocableで、`disable-model-invocation: true`を維持します。RunnerはSkillから利用する別途導入のCLIです。SkillとRunnerの両方が必要です。
+Skillはuser-invocableで、`disable-model-invocation: true`を維持します。Codex Cloud は親チャットの組み込みサブエージェントを使います。Codex CLI・GitHub Copilot CLI は別途導入する Runner を使います。
 
-## 前提条件
+## Codex Cloud で使う
+
+Cloud タスクの実行ユーザーに Skill を導入し、新しい親チャットで明示的に起動します。
+
+```sh
+apm install suusanex/coding_agent_plan_and_verify_process/apm-packages/persistent-purpose-review --target agent-skills --global
+```
+
+> $persistent-purpose-review を使い、組み込みサブエージェントにこの設計の目的レビューを依頼してください。
+
+親チャットから子を起動し、同じ子へ継続依頼できる環境で利用できます。子 CLI のログインや API キー設定は不要です。指摘には同じチャットで応答してください。成立したレビューの初回上限は3回です。起動・再開失敗は未通過として伝えます。[Cloud の実行手順](.apm/skills/persistent-purpose-review/references/codex-cloud.md)
+
+先行実験では同じ子への再提出と前回指摘の想起を確認しました。ツール利用や探索を禁じる指示を子に渡します。Cloud 上での実効権限の隔離、ツールの強制無効化、子の実効モデルは未確認です。モデル指定は任意で、実験時の GPT-6 Luna は利用条件に含みません。[Issue #183 の実験記録](https://github.com/suusanex/coding_agent_plan_and_verify_process/issues/183)
+
+## CLI 経路の前提条件
 
 - APM CLIが利用できること。
 - reviewerとしてCodex CLIまたはGitHub Copilot CLIのいずれかが導入・認証済みであること。Grok Buildはreview providerとして対応しませんが、Runnerを呼び出すcallerとしては利用できます。
@@ -19,7 +33,7 @@ Skillはuser-invocableで、`disable-model-invocation: true`を維持します�
 
 Runner 0.7.0 / protocol v5のReleaseと実モデル評価は、この変更時点で未確認です。導入前にversionとreleaseの存在を確認し、必要なRunner buildが配布されていない場合はSkillの運用を開始しないでください。`apm update --global`だけではRunner binaryは更新されません。
 
-## Install
+## CLI 経路の導入
 
 Runnerの現在の配布状態、導入、configは[Purpose Review Runner README](../../apps/PurposeReviewRunner/README.md)を参照してください。Runnerを導入し、provider CLIの認証を済ませた後、Skillをuser-scopeで導入します。
 
@@ -34,7 +48,7 @@ purpose-review-runner version
 $persistent-purpose-review を起動し、許可済みの設計変更をpurpose reviewしてください。
 ```
 
-## InputとCLI
+## Runner の入力と CLI
 
 各提出で`schemaVersion: 1`のJSON inputを用意します。ユーザーの目的・authorityの引用とsource、承認済みbaseline（存在しなければ`null`）、設計全体とbaselineからの追加・削除・緩和を含むdelta、証拠本文、findingへの応答、要件ごとのconformance申告を埋め込みます。`userDecision`（purpose / approvedDesign変更または別change開始時のユーザー判断）と`budgetGrant`（`REVIEW_BUDGET_EXHAUSTED`後の追加レビュー許可）は既定で`null`です。事前に作成したSolution Shapeがある場合は、設計案そのものなら`proposal.body`、補助資料なら`evidence`に任意で含められます。Runnerやreviewerにsourceを取りに行かせず、入力内の証拠を使います。conformance記録はownerの実施を保証しません。
 

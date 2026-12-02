@@ -147,7 +147,7 @@ dotnet run --file ./scripts/validate-process-package-boundaries.cs -- validate
 
 ### Persistent Purpose Review
 
-利用者向け手順は[Persistent Purpose Review README](../apm-packages/persistent-purpose-review/README.md)と[Purpose Review Runner README](../apps/PurposeReviewRunner/README.md)です。Releaseとlocal buildは[Runner maintainer reference](purpose-review-runner-maintenance.md)を正本とします。
+Codex Cloud では実行ユーザーの global 領域に Skill を導入し、親チャットから同じ組み込みサブエージェントに初回・継続レビューを依頼します。CLI 経路では Runner と認証済みの provider CLI を用意します。利用者向け手順は[Persistent Purpose Review README](../apm-packages/persistent-purpose-review/README.md)と[Purpose Review Runner README](../apps/PurposeReviewRunner/README.md)です。Releaseとlocal buildは[Runner maintainer reference](purpose-review-runner-maintenance.md)を正本とします。
 
 ```powershell
 dotnet test ./tests/PurposeReviewRunner.Tests/PurposeReviewRunner.Tests.csproj

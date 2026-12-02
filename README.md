@@ -59,7 +59,7 @@ apm install suusanex/coding_agent_plan_and_verify_process/apm-packages/pr-review
 
 PR Review RemediationはSkillとcollectorだけを導入し、独立agent、Codex agent profile、共通finalizerを必要としません。
 
-初期設計と重要な設計変更について、明示的に許可されたtask内で目的との整合を確認する場合は[Persistent Purpose Review](apm-packages/persistent-purpose-review/README.md)を使います。実装reviewや自動修正を行いません。Skillは実行担当へ手順を示し、独立reviewerの起動はOS user単位の[Purpose Review Runner](apps/PurposeReviewRunner/README.md)が担当します。Runnerを導入してからSkillを`--global`で導入します。
+初期設計と重要な設計変更について、明示的に許可されたtask内で目的との整合を確認する場合は[Persistent Purpose Review](apm-packages/persistent-purpose-review/README.md)を使います。実装reviewや自動修正を行いません。Codex Cloud では Skill を `--global` で導入し、親チャットから組み込みの子にレビューを依頼します。追加の CLI 認証や API キーは不要です。CLI 経路の導入手順は次のとおりです。
 
 1. [Purpose Review Runner](apps/PurposeReviewRunner/README.md)のInstallとconfigを完了します。[最新Release](https://github.com/suusanex/coding_agent_plan_and_verify_process/releases/latest)からWindowsは`purpose-review-runner-win-x64.zip`、Linuxは`purpose-review-runner-linux-x64.tar.gz`を取得します。
 2. 実行環境へSkillを導入し、Runnerを確認します。紹介するのはこの方式です。ほかのオプションは[APMの資料](https://microsoft.github.io/apm/reference/cli/install/)を参照してください。
@@ -69,7 +69,7 @@ apm install suusanex/coding_agent_plan_and_verify_process/apm-packages/persisten
 purpose-review-runner version
 ```
 
-このSkillはuser-invocableかつ`disable-model-invocation: true`で、ユーザーが明示的に起動した場合だけ使います。Runner 0.7.0以上 / protocol v5を要求しますが、この版のRelease状態は未確認です。配布済みbuildがない場合は運用を開始せず、`apm update`だけでRunner binaryが更新されたとみなしません。`start --repository --input`と`continue --run --input`へJSON inputを渡し、初回自動レビュー予算（最大3 review rounds）を使い切った場合は`REVIEW_BUDGET_EXHAUSTED`で停止してユーザーによるスキップまたは追加レビュー許可を受け付けます。詳細はpackage READMEを参照してください。
+このSkillはuser-invocableかつ`disable-model-invocation: true`で、ユーザーが明示的に起動した場合だけ使います。CLI 経路は Runner 0.7.0以上 / protocol v5を要求しますが、この版のRelease状態は未確認です。配布済みbuildがない場合は運用を開始せず、`apm update`だけでRunner binaryが更新されたとみなしません。`start --repository --input`と`continue --run --input`へJSON inputを渡し、初回自動レビュー予算（最大3 review rounds）を使い切った場合は`REVIEW_BUDGET_EXHAUSTED`で停止してユーザーによるスキップまたは追加レビュー許可を受け付けます。詳細はpackage READMEを参照してください。
 
 ### Planから実装・検証・残件判断まで抜けを防ぎたい
 
@@ -101,7 +101,7 @@ APM global installがportable agentsとSkillを配布し、finalizerがportable 
 
 ## 通常使うprocessを一通り入れる
 
-通常セットはAdaptive Implementation、Design Pair、PR Review Remediation、Plan Coverageです。Persistent Purpose Reviewはpurpose reviewが必要な実行環境へ追加します。その場合は先に[Purpose Review Runner](apps/PurposeReviewRunner/README.md)をOS user単位で一度導入し、その後にSkillを`--global`で入れます。Plan CoverageがAdaptiveと共通finalizerをdependencyとして導入するため、全部入りではAdaptive packageやfinalizer packageを重ねてinstallしません。
+通常セットはAdaptive Implementation、Design Pair、PR Review Remediation、Plan Coverageです。Persistent Purpose Reviewはpurpose reviewが必要な実行環境へ追加します。CLI 経路の場合は先に[Purpose Review Runner](apps/PurposeReviewRunner/README.md)をOS user単位で一度導入し、その後にSkillを`--global`で入れます。Plan CoverageがAdaptiveと共通finalizerをdependencyとして導入するため、全部入りではAdaptive packageやfinalizer packageを重ねてinstallしません。
 
 1. 任意のdirectoryからPlan Coverageをglobal installします。
 
@@ -120,7 +120,7 @@ APM global installがportable agentsとSkillを配布し、finalizerがportable 
    dotnet run --file "$moduleRoot\apm-packages\codex-profile-finalizer\scripts\finalize-codex-agent-profiles.cs" -- --global
    ```
 
-   Persistent Purpose Reviewを含める場合、他のprocessと同じglobal領域へ、[Persistent Purpose Review](apm-packages/persistent-purpose-review/README.md)の手順でRunnerとSkillを実行環境へ導入します。
+   Persistent Purpose Reviewを含める場合、他のprocessと同じglobal領域へ、[Persistent Purpose Review](apm-packages/persistent-purpose-review/README.md)の手順でSkillを実行環境へ導入します。CLI 経路では Runner も導入します。
 
 Adaptive、Design Pair、Plan CoverageのQuickstartを個別に実行する場合は、APMの導入結果を確認してからfinalizerを実行します。PR Review Remediation単体では実行しません。Finalizerはagent本文を変更しません。明示済みprofileを更新する場合だけ、保守文書の手順に従って`--force`を使います。
 

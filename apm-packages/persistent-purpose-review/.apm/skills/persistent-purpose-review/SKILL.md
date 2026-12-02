@@ -1,6 +1,6 @@
 ---
 name: persistent-purpose-review
-description: Use only when the user explicitly invokes persistent-purpose-review. Do not select automatically for ordinary implementation, verification, or review requests. Independently review purpose and design alignment at initial design and material changes within the explicitly authorized task, using linked submissions with a bounded budget. Requires the separately installed purpose-review-runner.
+description: Use only when the user explicitly invokes persistent-purpose-review. Do not select automatically for ordinary implementation, verification, or review requests. Independently review purpose and design alignment at initial design and material changes within the explicitly authorized task, using linked submissions with a bounded budget. Use a built-in Codex Cloud subagent or a separately installed CLI Runner.
 user-invocable: true
 disable-model-invocation: true
 # Copyright (c) 2026 suusanex (GitHub UserName)
@@ -15,7 +15,10 @@ disable-model-invocation: true
 
 目的と設計の整合を、独立reviewerに確認させる。対象は明示的に許可されたtask内の初期設計と、目的・設計を変える重要な変更である。findingが出たことだけ、または実装不足だけを理由にreviewを開始しない。実装の欠落を補修する工程やコード品質reviewを担当しない。
 
-`purpose-review-runner`は別途OS user単位で導入されている必要がある。このSkillはRunner binaryを内包、download、installしない。
+明示起動後、実行環境に応じて次の経路を選ぶ。
+
+- **Codex Cloud の親チャット**では共通の「Ownership and boundary」と「Prepare one input per submission」を使い、[Cloud での起動・再提出](references/codex-cloud.md)を実行する。子を利用できない場合も Cloud 手順に従って報告する。
+- **CLI 経路**では `purpose-review-runner` を別途 OS user 単位で導入する。「Provider execution boundary」「Verify the Runner」以降の Runner コマンドはこの経路に適用する。このSkillはRunner binaryを内包、download、installしない。
 
 ## Ownership and boundary
 
@@ -26,8 +29,8 @@ disable-model-invocation: true
 - reviewerは設計上のfindingと必要な判断を返す。変更や設計の決定はユーザーまたは明示された設計責任者が行い、reviewerが承認を代行しない。
 - 目的の引用文と根拠sourceはinputへ埋め込む。reviewerに会話・外部sourceを再取得させず、引用を捏造・補完させない。
 - conformanceの記録は申告内容と証拠を評価するための入力である。記録されたownerが実行・確認したことをRunnerやreviewerが保証するものではない。
-- Runnerがprovider、session、review round数（`reviewRounds`）と試行回数（`durableSubmissions`）、入力結合、result parseを所有する。provider CLI構文やsession handleをSkillから再実装しない。
-- 対応review providerはCodexとGitHub Copilot。Grok Buildは対象外だが、Grok BuildはRunnerを呼び出すcallerになれる。
+- CLI 経路では Runnerがprovider、session、review round数（`reviewRounds`）と試行回数（`durableSubmissions`）、入力結合、result parseを所有する。provider CLI構文やsession handleをSkillから再実装しない。
+- Runner の対応review providerはCodexとGitHub Copilot。Grok Buildは対象外だが、Grok BuildはRunnerを呼び出すcallerになれる。
 
 ## Provider execution boundary
 
