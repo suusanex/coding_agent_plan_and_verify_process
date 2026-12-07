@@ -143,7 +143,7 @@ apm install suusanex/coding_agent_plan_and_verify_process/apm-packages/goal-cont
 [Solution Shape Authoring](apm-packages/solution-shape-authoring/README.md)は、大きな実装計画や詳細設計の前に軽量な実現構成スケッチ（構成・責務配置、機能配置、代表的な実行経路）をMarkdownで作成する独立Skillです。作成したスケッチはそのまま共有できるほか、任意で[Persistent Purpose Review](apm-packages/persistent-purpose-review/README.md)の`proposal.body`や`evidence`へ渡せます（未添付でもPurpose Reviewの前提やblockerにはなりません）。
 
 ```powershell
-apm install suusanex/coding_agent_plan_and_verify_process/apm-packages/solution-shape-authoring --target copilot,codex,agent-skills
+apm install suusanex/coding_agent_plan_and_verify_process/apm-packages/solution-shape-authoring --global --target copilot,codex,agent-skills
 ```
 
 ### Completion Notification / Runtime / Inbox

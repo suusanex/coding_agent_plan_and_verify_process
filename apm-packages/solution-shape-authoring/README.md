@@ -6,10 +6,10 @@ Goal Context と Decision Context から、詳細な実装 Plan へ進む前に�
 
 ## Install
 
-対象 repository の root で実行します。
+任意のディレクトリからユーザー単位で導入します。更新・削除は[共通運用手順](../../docs/installation-and-maintenance.md#global-lifecycle)を参照してください。
 
 ```powershell
-apm install suusanex/coding_agent_plan_and_verify_process/apm-packages/solution-shape-authoring --target copilot,codex,agent-skills
+apm install suusanex/coding_agent_plan_and_verify_process/apm-packages/solution-shape-authoring --global --target copilot,codex,agent-skills
 ```
 
 ## Use
@@ -17,7 +17,7 @@ apm install suusanex/coding_agent_plan_and_verify_process/apm-packages/solution-
 1. 単独で利用する場合は、Goal Context・Decision Context や要望を添えて `$solution-shape-authoring` に軽量な構成スケッチ作成を依頼します。コード実装や `$persistent-purpose-review` は自動実行されません。
 2. `$persistent-purpose-review` と任意連携する場合は、作成済み Solution Shape を既存の `schemaVersion: 1` 入力へ含めます（Solution Shape 自体が提案設計なら `proposal.body`、別の提案設計を理解する補助材料なら `evidence`）。Solution Shape がなくても通常の purpose review は成立し、この Skill で資料を作っただけでは `approvedDesign` に昇格しません。
 
-特定のファイル名、見出し、表の行数、ページ数、専用図法（UCM / C4 / DFD 等）は下流の必須条件にしません。
+作成時は主体間の関係と代表的な処理順序を図解するのが標準です。小さな構成なら矢印図一つで兼ねられます。特定のファイル名、見出し、表の行数、ページ数、専用図法（UCM / C4 / DFD 等）は下流の必須条件にしません。
 
 ## Package contents
 
