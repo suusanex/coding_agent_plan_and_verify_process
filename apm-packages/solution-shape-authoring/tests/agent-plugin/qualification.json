@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "solution-shape-authoring",
-  "canonicalFingerprint": "8eeab58f3619e3835fe71185fd2dbed613fd66ded4c30b625ceb69f7d8349323",
-  "distributionFingerprint": "a8bd2454015bc08432c34669ff5dd9665df184746e623951e978dd5e24961f3d",
+  "canonicalFingerprint": "842a6d7f5822af76a054248ede758c14fc4b1edd2f3c8c26f89d842d7b7d42dd",
+  "distributionFingerprint": "e2b454750e4a38597071110d732615b046f847566999ec72e7f5903fef3dd479",
   "candidateCommit": "UNCOMMITTED",
   "runtime": {
     "surface": "github-copilot-cli",
