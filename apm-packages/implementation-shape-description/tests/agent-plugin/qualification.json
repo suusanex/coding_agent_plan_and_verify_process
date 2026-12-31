@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "package": "implementation-shape-description",
+  "canonicalFingerprint": "50ec9caebf900348c5c77c51999cd7c236261e87e70790d1ab7b4cf118dfc218",
+  "distributionFingerprint": "733c4148915f6357a486cf3201c7fc8e8c49ce453e3221efac59b5ae0e7f04d2",
+  "candidateCommit": "UNCOMMITTED",
+  "runtime": {
+    "surface": "github-copilot-cli",
+    "clientVersion": "NOT_RUN",
+    "apmVersion": "NOT_RUN"
+  },
+  "assessments": [
+    {
+      "distribution": "apm",
+      "status": "NOT_RUN",
+      "evidenceMode": "NONE",
+      "reason": "新規追加package。決定論的なpackage/Agent Plugin検証は別途実施するが、外部モデルを使った実運用評価は未実施のためNOT_RUNとする。",
+      "evidenceRefs": []
+    },
+    {
+      "distribution": "agent-plugin-direct",
+      "status": "NOT_RUN",
+      "evidenceMode": "NONE",
+      "reason": "新規追加package。決定論的なbundle検証は別途実施するが、direct deploymentの外部モデル実行評価は未実施のためNOT_RUNとする。",
+      "evidenceRefs": []
+    }
+  ]
+}

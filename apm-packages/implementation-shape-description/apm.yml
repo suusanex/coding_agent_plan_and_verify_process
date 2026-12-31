@@ -1,0 +1,12 @@
+name: implementation-shape-description
+version: 0.1.0
+description: 人間のレビュー用にPRの実装構造と導入理由を説明する
+type: hybrid
+targets:
+  - copilot
+  - codex
+  - agent-skills
+includes: auto
+
+dependencies:
+  apm: []

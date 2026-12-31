@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "package": "implementation-shape-description",
+  "installTargets": ["copilot", "codex", "agent-skills"],
+  "ownedSkills": ["implementation-shape-description"],
+  "ownedAgents": [],
+  "ownedInstructions": [],
+  "dependencies": [],
+  "runtimeBoundary": "人間のレビュー用にPRの実装を説明する読み取り専用の手動Skill。専用ランナーなし。"
+}
