@@ -34,6 +34,11 @@ Require 'README.md' 'apm-packages/pr-review-remediation/README\.md' 'PR Review p
 Require 'README.md' 'apm-packages/persistent-purpose-review/README\.md' 'Persistent Purpose Review package link'
 Require 'README.md' 'apps/PurposeReviewRunner/README\.md' 'Purpose Review Runner link'
 Require 'README.md' 'apm-packages/plan-coverage-residual-flow/README\.md' 'Plan Coverage package link'
+Require 'README.md' 'apm-packages/implementation-shape-description/README\.md' 'Implementation Shape Description package link'
+Require 'apm-packages/implementation-shape-description/README.md' '\.\./\.\./docs/installation-and-maintenance\.md#global-lifecycle' 'Implementation Shape Description maintenance link'
+foreach ($path in @('README.md', 'apm-packages/implementation-shape-description/README.md')) {
+    Require $path 'apm install suusanex/coding_agent_plan_and_verify_process/apm-packages/implementation-shape-description (?=.*--global)(?=.*--target copilot,codex,agent-skills)' 'Implementation Shape Description global APM install'
+}
 Require 'README.md' 'apm-packages/solution-shape-authoring/README\.md' 'Solution Shape Authoring package link'
 Require 'apm-packages/solution-shape-authoring/README.md' 'apm install .*solution-shape-authoring' 'Solution Shape Authoring APM install'
 Require 'apm-packages/solution-shape-authoring/README.md' 'persistent-purpose-review' 'Solution Shape Authoring optional Purpose Review link'
@@ -71,6 +76,7 @@ foreach ($path in @(
     'apm-packages/persistent-purpose-review/README.md',
     'apm-packages/plan-coverage-residual-flow/README.md',
     'apm-packages/design-pair-implementation-execution/README.md',
+    'apm-packages/implementation-shape-description/README.md',
     'apm-packages/solution-shape-authoring/README.md'
 )) {
     Forbid $path 'provision-work-repo-agents|install-adaptive-implementation-local|sync-pr-review-remediation-local' 'legacy helper'
