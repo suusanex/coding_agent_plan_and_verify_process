@@ -134,6 +134,14 @@ Adaptive、Design Pair、Plan CoverageのQuickstartを個別に実行する場�
 apm install suusanex/coding_agent_plan_and_verify_process/apm-packages/goal-context-authoring --target copilot,codex,agent-skills --global
 ```
 
+### Implementation Shape Description（実装構造の説明）
+
+[実装構造の説明](apm-packages/implementation-shape-description/README.md)は、新規スレッドで `$implementation-shape-description` にPRのURLを渡すと、内部機構ごとの実装内容と導入理由、依存関係、実行順序を説明します。要否の判断は人間に委ねます。更新・削除は[共通運用手順](docs/installation-and-maintenance.md#global-lifecycle)を参照してください。
+
+```sh
+apm install suusanex/coding_agent_plan_and_verify_process/apm-packages/implementation-shape-description --global --target copilot,codex,agent-skills
+```
+
 ### Implementation Necessity Review（実装必要性レビュー）
 
 [実装必要性レビュー](apm-packages/implementation-necessity-review/README.md)の`$implementation-necessity-review`は、PRの有無を問わず、実コードから正常利用を妨げる制約や機構を探す手動Skill（`user-invocable` / `disable-model-invocation: true`）です。PRやPurpose Review Runnerは不要で、修正は別依頼で扱います。更新・削除は[共通運用手順](docs/installation-and-maintenance.md#global-lifecycle)を参照してください。
